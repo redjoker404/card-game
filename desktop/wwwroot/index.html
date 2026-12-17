@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>烬域 · 出刀对决</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <section id="screen-home" class="screen is-active">
+    <header class="home-brand">
+      <p class="home-kicker">EMBER REALM</p>
+      <h1>烬<span>域</span></h1>
+      <p class="home-sub">十滴血 · 同时出牌 · 每回合三十秒</p>
+    </header>
+    <nav class="home-menu">
+      <button class="menu-btn primary" data-go="battle">人机对战</button>
+      <button class="menu-btn primary" data-go="multi">多人联机</button>
+      <button class="menu-btn" data-go="profile">角色头像</button>
+      <button class="menu-btn" data-go="collection">卡牌图鉴</button>
+      <button class="menu-btn" data-go="rules">规则说明</button>
+    </nav>
+  </section>
+
+  <section id="screen-multi" class="screen">
+    <header class="sub-head">
+      <button class="back-btn" id="multi-back" data-go="home">返回</button>
+      <h2>多人联机</h2>
+    </header>
+    <div class="multi-layout">
+      <article class="multi-card">
+        <h3>创建房间</h3>
+        <p>你当房主，生成房间码发给对方。</p>
+        <button class="menu-btn primary" id="btn-host">创建房间</button>
+        <div class="room-panel" id="host-panel" hidden>
+          <p class="room-code-label">房间码</p>
+          <div class="room-code" id="room-code">----</div>
+          <button class="ghost-btn" id="btn-copy-code">复制房间码</button>
+          <p class="room-tip" id="host-tip"></p>
+          <p class="room-status" id="host-status">等待对手加入…</p>
+          <button class="menu-btn" id="btn-cancel-host">取消开房</button>
+        </div>
+      </article>
+      <article class="multi-card">
+        <h3>加入房间</h3>
+        <p>输入房主发来的房间码（如 AB12-CD34）。</p>
+        <input class="name-input" id="join-code" maxlength="12" placeholder="输入房间码" />
+        <button class="menu-btn primary" id="btn-join">加入对决</button>
+        <p class="room-status" id="join-status"></p>
+      </article>
+    </div>
+    <p class="multi-note">说明：当前为<strong>局域网联机</strong>（同一 Wi‑Fi / 热点）。双方都需打开桌面版《烬域》。若连不上，请检查 Windows 防火墙是否放行。</p>
+  </section>
+
+  <section id="screen-rules" class="screen">
+    <header class="sub-head">
+      <button class="back-btn" data-go="home">返回</button>
+      <h2>规则说明</h2>
+    </header>
+    <article class="rules-doc">
+      <p>双方各 <b>10</b> 点生命。开局各拿 <b>4</b> 张牌（含常驻「出刀」）。每回合双方<strong>同时出一张牌</strong>，限时 <b>30</b> 秒；从第 2 回合起，回合开始时各抽 1 张。</p>
+      <ul>
+        <li><b>出刀</b>：永远留在手牌，全场仅一张。伤害 = 当前蓄力；打出后蓄力归 1。</li>
+        <li><b>蓄力</b>：出刀蓄力 +1。</li>
+        <li><b>振刀</b>：仅本回合有效。本回合对手出刀则成功：你不受伤，反弹一半伤害（四舍五入）；对手未出刀则失效。</li>
+        <li><b>回血</b>：回复 2 点生命。</li>
+        <li><b>洗牌</b>：双方丢掉除出刀外的手牌，再拿到 5 张。</li>
+      </ul>
+      <p>时间结束仍未确认，视为本回合不出牌。双方都确认或时间到后，同时亮牌结算。</p>
+      <p><b>多人联机</b>：主菜单进入「多人联机」。房主创建房间得到房间码，对方输入房间码加入。需双方都使用桌面版，并在同一局域网（同一 Wi‑Fi）。</p>
+    </article>
+  </section>
+
+  <section id="screen-profile" class="screen">
+    <header class="sub-head">
+      <button class="back-btn" data-go="home">返回</button>
+      <h2>角色头像</h2>
+    </header>
+    <div class="profile-layout">
+      <div class="profile-side">
+        <h3>你的角色</h3>
+        <div class="profile-preview">
+          <img id="preview-player" alt="玩家头像" />
+          <input id="name-player" class="name-input" maxlength="8" placeholder="角色名" />
+        </div>
+        <div class="upload-zone" id="upload-player" tabindex="0">
+          <p><b>自动上传</b>：点击或拖入图片</p>
+          <span>支持 PNG / JPG / WEBP，自动裁切并保存</span>
+          <input type="file" id="file-player" accept="image/png,image/jpeg,image/webp" hidden />
+        </div>
+        <p class="upload-status" id="status-player"></p>
+      </div>
+
+      <div class="profile-side">
+        <h3>对手角色</h3>
+        <div class="profile-preview">
+          <img id="preview-enemy" alt="对手头像" />
+          <input id="name-enemy" class="name-input" maxlength="8" placeholder="对手名" />
+        </div>
+        <div class="upload-zone" id="upload-enemy" tabindex="0">
+          <p><b>自动上传</b>：点击或拖入图片</p>
+          <span>支持 PNG / JPG / WEBP，自动裁切并保存</span>
+          <input type="file" id="file-enemy" accept="image/png,image/jpeg,image/webp" hidden />
+        </div>
+        <p class="upload-status" id="status-enemy"></p>
+      </div>
+    </div>
+
+    <div class="avatar-section">
+      <h3>默认头像</h3>
+      <p class="avatar-hint">点选后自动应用到当前编辑侧（上方预览）。你也可上传自己的图片。</p>
+      <div class="avatar-grid" id="avatar-grid"></div>
+      <div class="profile-actions">
+        <button class="menu-btn" id="avatar-target-player">编辑：你</button>
+        <button class="menu-btn" id="avatar-target-enemy">编辑：对手</button>
+        <button class="menu-btn primary" id="reset-avatars">恢复默认</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-collection" class="screen">
+    <header class="sub-head">
+      <button class="back-btn" data-go="home">返回</button>
+      <h2>卡牌图鉴</h2>
+    </header>
+    <div class="collection-grid" id="collection-grid"></div>
+  </section>
+
+  <section id="screen-battle" class="screen">
+    <div class="duel-frame">
+      <div class="top-hud">
+        <button class="ghost-btn" data-go="home">退出</button>
+        <div class="turn-banner">
+          <span class="turn-label" id="turn-owner">同时出牌</span>
+          <span class="turn-count" id="turn-count">第 1 回合</span>
+        </div>
+        <div class="timer-box" id="timer-box"><span id="timer">30</span>s</div>
+      </div>
+
+      <div class="hero-row enemy">
+        <div class="hero-card">
+          <div class="portrait" id="portrait-enemy"><img alt="" /></div>
+          <div class="hero-meta">
+            <strong><span id="name-enemy-battle">暗潮使徒</span> <span class="badge" id="enemy-parry" hidden>振刀</span></strong>
+            <div class="hp-bar"><span id="enemy-hp-fill"></span></div>
+            <p><span id="enemy-hp">10</span> / 10 生命</p>
+          </div>
+        </div>
+        <div class="charge-box">
+          <span>蓄力</span>
+          <b id="enemy-charge">1</b>
+          <div class="pips" id="enemy-pips"></div>
+        </div>
+        <div class="enemy-hand" id="enemy-hand"></div>
+        <div class="deck-pile">牌库 <b id="enemy-deck">0</b></div>
+      </div>
+
+      <div class="arena">
+        <div class="play-row">
+          <div class="play-slot" id="enemy-play"><span>对手出牌</span></div>
+          <div class="vs">VS</div>
+          <div class="play-slot" id="player-play"><span>你的出牌</span></div>
+        </div>
+        <div class="log" id="combat-log"></div>
+        <div class="arena-actions">
+          <button class="end-turn" id="lock-play">确认出牌</button>
+          <button class="ghost-btn" id="skip-play">跳过</button>
+        </div>
+      </div>
+
+      <div class="hand-wrap">
+        <div class="hand" id="player-hand"></div>
+      </div>
+
+      <div class="hero-row player">
+        <div class="deck-pile">牌库 <b id="player-deck">0</b></div>
+        <div class="hero-card">
+          <div class="portrait" id="portrait-player"><img alt="" /></div>
+          <div class="hero-meta">
+            <strong><span id="name-player-battle">余烬旅人</span> <span class="badge" id="player-parry" hidden>振刀</span></strong>
+            <div class="hp-bar player"><span id="player-hp-fill"></span></div>
+            <p><span id="player-hp">10</span> / 10 生命</p>
+          </div>
+        </div>
+        <div class="charge-box">
+          <span>蓄力</span>
+          <b id="player-charge">1</b>
+          <div class="pips" id="player-pips"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="inspect" id="inspect" hidden>
+      <div class="inspect-card" id="inspect-inner"></div>
+      <button class="menu-btn primary" id="play-selected">打出</button>
+      <p class="inspect-hint">双方同时出牌，确认后不可更改</p>
+    </aside>
+
+    <div class="result-mask" id="result-mask" hidden>
+      <div class="result-card">
+        <h2 id="result-title">胜利</h2>
+        <p id="result-sub"></p>
+        <button class="menu-btn primary" id="again">再来一局</button>
+        <button class="menu-btn" id="to-home">返回菜单</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/cards.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
